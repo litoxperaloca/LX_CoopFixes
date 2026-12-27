@@ -6,7 +6,7 @@
 
 > The crashes, the stutter and the broken aiming that only show up when two people share one screen.
 
-`Project Zomboid B42.21+` · `v1.3.0` · `CC0`
+`Project Zomboid B42.21+` · `v1.4.0` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 

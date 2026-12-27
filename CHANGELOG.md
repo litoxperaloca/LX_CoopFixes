@@ -2,6 +2,15 @@
 
 All notable changes to **LX Coop Fixes**.
 
+## v1.4.0
+
+### Changed in this version
+
+- Coop Melee Outline, if you use it: it walked every zombie in the cell on every frame. It now looks for targets 15 times per second and checks distance first; with 300 zombies that is 123 engine calls per frame instead of 910.
+- That mod's outline now shows only on player 2's half, and no longer erases the outline the game draws for player 1.
+- Gamepad: the first D-pad press in the inventory no longer fails when the panel has not redrawn yet (a game error, "__sub not defined for operands").
+- Lifestyle, if you use it: the context menu no longer breaks for the second player ("attempted index: BladderNeed of non-table"). Lifestyle prepared player 1's data again when player 2 joined.
+
 ## v1.3.0
 
 Update to an already published mod. Earlier versions are on the Workshop page.
