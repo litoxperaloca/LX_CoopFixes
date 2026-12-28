@@ -154,7 +154,7 @@ Opciones → MODS → **LX Coop Fixes**. Un interruptor por arreglo, todos encen
 
 - Cada parche tiene guardas: ante cualquier estado inesperado se hace a un lado y el juego corre exactamente como vanilla. Nada de acá cambia balance ni jugabilidad.
 - La optimización de la niebla del mapa se desactiva sola si acumula errores y vuelve a la subida completa del juego.
-- Necesita [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) 2.3.0+ para cargar sus parches Java. No instalá clases sueltas. La primera vez que arranques con el, ZombieBuddy muestra un diálogo con el JAR de este mod y su SHA-256, y no carga nada hasta que lo apruebes: eso es ZombieBuddy haciendo su trabajo, no un error. Tilda recordar para que no pregunte más. Si usas ZombieBuddy con policy=deny-new, aprobalo ahí primero. Si el JAR no se carga, un cartel lo avisa al empezar a jugar.
+- Necesita [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) 2.3.0+ para cargar sus parches Java. No instala clases sueltas. La primera vez que arranques con él, ZombieBuddy muestra un diálogo con el JAR de este mod y su SHA-256, y no carga nada hasta que lo apruebes: eso es ZombieBuddy haciendo su trabajo, no un error. Tilda recordar para que no pregunte más. Si usas ZombieBuddy con policy=deny-new, aprobalo ahí primero. Si el JAR no se carga, un cartel lo avisa al empezar a jugar.
 
 ### Licencia
 

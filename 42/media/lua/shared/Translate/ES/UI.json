@@ -29,6 +29,6 @@
     "UI_LXCF_nullTexture_tip": "El juego pedía una textura sin nombre y llenaba el registro de errores.",
     "UI_LXCF_lifestyle": "Lifestyle: menú del segundo jugador",
     "UI_LXCF_lifestyle_tip": "Su menú contextual se rompía porque Lifestyle preparaba solo al jugador 1.",
-    "UI_LXCF_lockpicking": "Lock Picking Skill: experiencia pérdida",
+    "UI_LXCF_lockpicking": "Lock Picking Skill: experiencia perdida",
     "UI_LXCF_lockpicking_tip": "Forzar cerraduras daba un error y nada de experiencia."
 }

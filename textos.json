@@ -151,7 +151,7 @@
   },
   "UI_LXCF_lockpicking": {
     "EN": "Lock Picking Skill: lost experience",
-    "ES": "Lock Picking Skill: experiencia pérdida",
+    "ES": "Lock Picking Skill: experiencia perdida",
     "RU": "Lock Picking Skill: потерянный опыт"
   },
   "UI_LXCF_lockpicking_tip": {
