@@ -2,6 +2,24 @@
 
 All notable changes to **LX Coop Fixes**.
 
+## v1.5.0
+
+### Added
+
+- Melee target outline for players 2 to 4: the same one the game draws only for player 1, on each player's half and in the game's colour. It replaces Coop Melee Outline, which is left out if you have it on.
+- Options → MODS → LX Coop Fixes: one switch per fix, all on.
+- A notice on screen when ZombieBuddy did not load the Java part, or when one of the mods this one patches changed.
+
+### Fixed
+
+- Long dialogs did not stay on player 2's half. The fix from 1.3.0 failed on every frame, in silence, and the game's own behaviour was left.
+- While updating player 2, this mod made other mods see player 2 as the current player earlier than the game does. That swap now lasts only during the aim calculation, where no other mod runs.
+
+### Changed
+
+- After updating everyone, player 1 is the current player again, now on purpose and with its own switch. Without it, mods made for one player work on the last one.
+- An open context menu no longer walks all its options on every frame, and nothing runs for whoever plays alone.
+
 ## v1.4.0
 
 ### Changed in this version

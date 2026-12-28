@@ -10,6 +10,7 @@ description=[list]
 description=[*][b]Vehicle crash while driving[/b] - BaseVehicle.update() dereferences a null chunk when the previous chunk unloads - which…
 description=[*][b]Player 2 could not aim[/b] - Several aiming routines convert the reticle position with the [i]global[/i] current…
 description=[*][b]Player 2+ had no reticle at all[/b] - CombatManager.update() only ever refreshes player 1's reticle, so players 2–4 never…
+description=[*][b]Melee outline for players 2 to 4[/b] - The same target outline the game draws for player 1. Replaces Coop Melee Outline.
 description=[*][b]Stutter with the map or minimap open[/b] - The unexplored-area fog lives in one texture covering the whole loaded world…
 description=[*][b]Error spam in the log[/b] - IsoTree.isPlayerInsideARoom throws a null-pointer exception every frame in some houses…
 description=[*][b]Lost Lock Picking XP[/b] - The Lock Picking Skill mod asks the game for a sandbox multiplier that does not exist…
@@ -24,7 +25,7 @@ description=[b]Full details in English, Spanish and Russian:[/b] [url=https://gi
 description=
 description=[hr][/hr]
 description=[h2]Español[/h2]
-description=Arreglos de estabilidad en pantalla dividida (splitscreen, split screen, coop local de sillon) para Project Zomboid Build 42 (B42): crash de vehiculos, apuntado del jugador 2, tirones del mapa y el minimapa. Teclado y mando, de 2 a 4 jugadores.
+description=Arreglos de estabilidad en pantalla dividida (splitscreen, split screen, coop local de sillón) para Project Zomboid Build 42 (B42): crash de vehículos, apuntado del jugador 2, tirones del mapa y el minimapa. Teclado y mando, de 2 a 4 jugadores.
 description=Los crashes, los tirones y el apuntado roto que solo aparecen cuando dos personas comparten una pantalla.
 description=
 description=[h2]Qué hace[/h2]
@@ -35,11 +36,11 @@ description=[*][b]El jugador 2+ no tenía retículo[/b] - CombatManager.update()
 description=[*][b]Tirones con el mapa o el minimapa abierto[/b] - La niebla de zonas no visitadas vive en una sola textura que cubre todo el mundo…
 description=[*][b]Spam de errores en el log[/b] - IsoTree.isPlayerInsideARoom lanza una excepción de puntero nulo en cada cuadro en…
 description=[*][b]XP de forzado de cerraduras que se perdía[/b] - El mod Lock Picking Skill le pide al juego un multiplicador de sandbox que no existe…
-description=[*][b]Los menus y los dialogos se iban a la mitad del otro jugador[/b] - Los menus contextuales nunca supieron que existe la pantalla dividida.
+description=[*][b]Los menús y los diálogos se iban a la mitad del otro jugador[/b] - Los menús contextuales nunca supieron que existe la pantalla dividida.
 description=[/list]
 description=[b]Requiere:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853]ZombieBuddy[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3774467540]Lock Picking Skill (B42)[/url] (opcional)
 description=[b]Cargá este DESPUÉS de[/b] ZombieBuddy, Cf_LockpickingSkill.
-description=[b]!![/b] Primer arranque: ZombieBuddy te pide aprobar el JAR de este mod por su SHA-256 antes de cargarlo. Es normal, tilda recordar para que no pregunte mas.
+description=[b]!![/b] Primer arranque: ZombieBuddy te pide aprobar el JAR de este mod por su SHA-256 antes de cargarlo. Es normal, tilda recordar para que no pregunte más.
 description=[b]Instalación:[/b] Suscribite y activalo en Mods, en el menú principal. En pantalla dividida, con activarlo una vez alcanza para todos.
 description=[b]Licencia:[/b] CC0 1.0 - dominio público. Hacé lo que quieras, sin pedir permiso.
 description=[b]Detalle completo en inglés, español y ruso:[/b] [url=https://github.com/litoxperaloca/LX_CoopFixes]GitHub[/url]

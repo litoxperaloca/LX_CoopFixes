@@ -126,8 +126,8 @@ public final class VisitedTexture {
                 forceFull = false;
                 return false;
             }
-            // Alguna anotacion de filas fallo: no sabemos que cambio, subida completa del juego.
-            if (forceFull) {
+            // Apagado, o alguna anotacion de filas fallo y no sabemos que cambio: subida completa del juego.
+            if (forceFull || !Fixes.mapFog) {
                 forceFull = false;
                 return false;
             }

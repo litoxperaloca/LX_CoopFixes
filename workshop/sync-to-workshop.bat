@@ -1,4 +1,6 @@
 @echo off
-REM Lanza el sincronizador. La logica esta en el .ps1 de al lado.
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0sync-to-workshop.ps1"
+REM Copia este mod a la carpeta que lee el subidor del Workshop. El script es uno solo para todos los mods.
+REM Sale igual para cualquier mod: el nombre se toma de la carpeta.
+for %%I in ("%~dp0..") do set MOD=%%~nxI
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\..\..\_claude_work\scripts\sync-to-workshop.ps1" -Mod "%MOD%"
 pause
