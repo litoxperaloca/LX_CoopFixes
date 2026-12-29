@@ -18,6 +18,8 @@ public final class Fixes {
     public static volatile boolean outlineAlways = false;
     /** Niebla del mapa por filas. */
     public static volatile boolean mapFog = true;
+    /** Maniquíes sin volver a vestirse en cada redibujo y texturas de cadáveres que se liberan. */
+    public static volatile boolean mannequins = true;
     public static volatile boolean tree = true;
     public static volatile boolean lunge = true;
     public static volatile boolean nullTexture = true;
@@ -35,6 +37,7 @@ public final class Fixes {
             case "outline": outline = on; return true;
             case "outlineAlways": outlineAlways = on; return true;
             case "mapFog": mapFog = on; return true;
+            case "mannequins": mannequins = on; return true;
             case "tree": tree = on; return true;
             case "lunge": lunge = on; return true;
             case "nullTexture": nullTexture = on; return true;

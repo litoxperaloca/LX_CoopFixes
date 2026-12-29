@@ -2,6 +2,18 @@
 
 All notable changes to **LX Coop Fixes**.
 
+## v1.6.0
+
+### Fixed
+
+- Stutter near mannequins. The game redraws a patch of map at almost every step while you walk between furniture, and each time it dressed every mannequin in it from scratch: new models and all their textures composed again on the graphics card. A mannequin that still looks the same is now only drawn.
+- Split-screen: the textures of mannequins and corpses were never released. Their drawing jobs were queued once per player in the same frame, and the second time left them marked as in use for good, so video memory kept filling up.
+
+### Added
+
+- Options → MODS → LX Coop Fixes: a switch for the two fixes above.
+- A few lines per session in `console.txt` (`maniquies: …`) with how many times it avoided dressing a mannequin again.
+
 ## v1.5.0
 
 ### Added
