@@ -6,7 +6,7 @@
 
 > The crashes, the stutter and the broken aiming that only show up when two people share one screen.
 
-`Project Zomboid B42.21+` · `v1.4.0` · `CC0`
+`Project Zomboid B42.21+` · `v1.5.0` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 
@@ -32,7 +32,10 @@ B42 keeps improving controller support, but it is still rough, and the aim-and-s
 - **Stutter with the map or minimap open** — The unexplored-area fog lives in one texture covering the whole loaded world — 4096×4096 RGBA, 64 MB, on a world with distant modded maps. Every time anyone walks into an unexplored block, the game re-uploads all 64 MB. With two players exploring that is every few seconds. Now only the changed rows go up, a few KB instead of 64 MB. Same picture, no freeze.
 - **Error spam in the log** — `IsoTree.isPlayerInsideARoom` throws a null-pointer exception every frame in some houses, `LungeState` throws when a zombie is exactly on top of its target, and building with a controller asks for a texture named `null`. All three are silenced at the source.
 - **Lost Lock Picking XP** — The Lock Picking Skill mod asks the game for a sandbox multiplier that does not exist for modded skills, which throws and swallows the XP. Now the XP lands either way.
-- **Menus and dialogs stayed on the other player's half** — Context menus never knew about split-screen at all. ISContextMenu.lua does not hold a single reference to the player's viewport in its 1237 lines: it measures and clips everything against the whole window, so a long menu overflowed into the other player's half, and a submenu folded to the left only at the window's RIGHT EDGE - which for player 1 never happens, so their submenus invaded player 2's half instead of folding. Menus now measure, fold and clamp against the half of whoever opened them, and this hit our own LX Split-Screen Quick Build hardest, because it generates the longest and deepest menus in the suite. Long scrolling dialogs had the same problem: B42.21 already centres ISModalDialog and ISTextBox on the right player, so nothing is touched there, but ISModalRichText re-measures every frame against the whole window and pins itself to the window's top edge, so player 2's dialog jumped onto player 1's screen the moment it grew.
+- **Menus and dialogs stayed on the other player's half** — Context menus never knew about split-screen at all. ISContextMenu.lua does not hold a single reference to the player's viewport: it measures and clips everything against the whole window, so a long menu overflowed into the other player's half, and a submenu folded to the left only at the window's RIGHT EDGE - which for player 1 never happens, so their submenus invaded player 2's half instead of folding. Menus now measure, fold and clamp against the half of whoever opened them, and this hit our own LX Split-Screen Quick Build hardest, because it generates the longest and deepest menus in the suite. Long scrolling dialogs had the same problem: B42.21 already centres ISModalDialog and ISTextBox on the right player, so nothing is touched there, but ISModalRichText re-measures every frame against the whole window and pins itself to the window's top edge, so player 2's dialog jumped onto player 1's screen the moment it grew.
+- **Melee target outline for players 2 to 4** — The game outlines the zombies your swing would hit, but only for player 1. The same outline now shows for the others, each on their own half, in the game's colour. It replaces Coop Melee Outline: if you have that mod on, it is left out, and players 3 and 4 get an outline too.
+- **Other mods keep seeing player 1** — After updating everyone, the game leaves the last player as the current one, so mods written for a single player ended up working on player 2. Player 1 is put back at the end of each update.
+- **Inventory and Lifestyle** — The first D-pad press in the inventory no longer fails, and Lifestyle's context menu no longer breaks for the second player.
 
 ### Requirements
 
@@ -58,11 +61,15 @@ Subscribe on the Workshop page. Steam downloads it; then start Project Zomboid, 
    The result must be `...\Zomboid\mods\LX_CoopFixes\42\mod.info`.
 3. Start the game, open **Mods** in the main menu and enable **LX Coop Fixes**.
 
+### Options
+
+Options → MODS → **LX Coop Fixes**. One switch per fix, all on. Use them to rule one out if another mod touches the same thing.
+
 ### Notes
 
 - Every patch is guarded: on any unexpected state it steps aside and the game runs exactly as vanilla. Nothing here changes balance or gameplay.
 - The map fog optimisation disables itself after repeated errors and falls back to the game's own full upload.
-- Needs [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) 2.3.0+ to load its Java patches. No loose class files are installed. The first time you launch with it, ZombieBuddy shows a dialog naming this mod's JAR and its SHA-256, and loads nothing until you approve it: that is ZombieBuddy doing its job, not an error. Tick remember so it stops asking. If you run ZombieBuddy with policy=deny-new, approve it there first or the JAR is skipped in silence.
+- Needs [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) 2.3.0+ to load its Java patches. No loose class files are installed. The first time you launch with it, ZombieBuddy shows a dialog naming this mod's JAR and its SHA-256, and loads nothing until you approve it: that is ZombieBuddy doing its job, not an error. Tick remember so it stops asking. If you run ZombieBuddy with policy=deny-new, approve it there first. If the JAR is not loaded, a notice on screen says so when you start playing.
 
 ### License
 
@@ -109,7 +116,10 @@ La B42 viene mejorando el soporte de mando, pero todavía deja mucho que desear,
 - **Tirones con el mapa o el minimapa abierto** — La niebla de zonas no visitadas vive en una sola textura que cubre todo el mundo cargado — 4096×4096 RGBA, 64 MB, en un mundo con mapas modded lejanos. Cada vez que alguien entra en un bloque sin explorar, el juego vuelve a subir los 64 MB completos. Con dos jugadores explorando eso pasa cada pocos segundos. Ahora suben solo las filas que cambiaron, unos KB en vez de 64 MB. Misma imagen, sin congelamiento.
 - **Spam de errores en el log** — `IsoTree.isPlayerInsideARoom` lanza una excepción de puntero nulo en cada cuadro en algunas casas, `LungeState` falla cuando un zombi queda exactamente sobre su objetivo, y construir con mando pide una textura llamada `null`. Los tres quedan silenciados en el origen.
 - **XP de forzado de cerraduras que se perdía** — El mod Lock Picking Skill le pide al juego un multiplicador de sandbox que no existe para habilidades de mods, lo que falla y se traga la XP. Ahora la XP se suma igual.
-- **Los menus y los dialogos se iban a la mitad del otro jugador** — Los menus contextuales nunca supieron que existe la pantalla dividida. ISContextMenu.lua no tiene una sola referencia al viewport del jugador en sus 1237 lineas: mide y recorta todo contra la ventana entera, asi que un menu largo se derramaba en la mitad del otro, y un submenu se plegaba a la izquierda solo al chocar con el BORDE DERECHO de la ventana, cosa que para el jugador 1 no pasa nunca, asi que sus submenus invadian la mitad del jugador 2 en vez de plegarse. Ahora los menus se miden, se pliegan y se recortan contra la mitad de quien los abrio, y esto nos pegaba a nosotros mas que a nadie: LX Split-Screen Quick Build genera los menus mas largos y profundos de la suite. Los dialogos largos con scroll tenian el mismo problema: B42.21 ya centra ISModalDialog e ISTextBox en el jugador correcto, asi que ahi no se toca nada, pero ISModalRichText se vuelve a medir cada frame contra la ventana entera y se pega al borde superior, asi que el dialogo del jugador 2 se le iba a la pantalla del jugador 1 apenas crecia.
+- **Los menús y los diálogos se iban a la mitad del otro jugador** — Los menús contextuales nunca supieron que existe la pantalla dividida. ISContextMenu.lua no tiene una sola referencia al viewport del jugador: mide y recorta todo contra la ventana entera, así que un menú largo se derramaba en la mitad del otro, y un submenú se plegaba a la izquierda solo al chocar con el BORDE DERECHO de la ventana, cosa que para el jugador 1 no pasa nunca, así que sus submenús invadían la mitad del jugador 2 en vez de plegarse. Ahora los menús se miden, se pliegan y se recortan contra la mitad de quien los abrió, y esto nos pegaba a nosotros más que a nadie: LX Split-Screen Quick Build genera los menús más largos y profundos de la suite. Los diálogos largos con scroll tenían el mismo problema: B42.21 ya centra ISModalDialog e ISTextBox en el jugador correcto, así que ahí no se toca nada, pero ISModalRichText se vuelve a medir cada frame contra la ventana entera y se pega al borde superior, así que el diálogo del jugador 2 se le iba a la pantalla del jugador 1 apenas crecía.
+- **Contorno de blancos cuerpo a cuerpo para los jugadores 2 a 4** — El juego marca los zombis a los que les pegaría tu golpe, pero solo al jugador 1. Ahora los demás ven el mismo contorno, cada uno en su mitad y con el color del juego. Reemplaza a Coop Melee Outline: si lo tenés activo queda afuera, y los jugadores 3 y 4 también tienen contorno.
+- **Los otros mods siguen viendo al jugador 1** — Después de actualizar a todos, el juego deja al último como jugador actual, y los mods hechos para uno solo terminaban trabajando sobre el 2. Al final de cada actualización se vuelve a poner al 1.
+- **Inventario y Lifestyle** — La primera pulsación de la cruceta en el inventario ya no falla, y el menú contextual de Lifestyle ya no se rompe para el segundo jugador.
 
 ### Requisitos
 
@@ -136,11 +146,15 @@ alcanza para todos los jugadores.
    Tiene que quedar `...\Zomboid\mods\LX_CoopFixes\42\mod.info`.
 3. Abrí el juego, entrá a **Mods** en el menú principal y activá **LX Coop Fixes**.
 
+### Opciones
+
+Opciones → MODS → **LX Coop Fixes**. Un interruptor por arreglo, todos encendidos. Sirven para descartar uno si otro mod toca lo mismo.
+
 ### Notas
 
 - Cada parche tiene guardas: ante cualquier estado inesperado se hace a un lado y el juego corre exactamente como vanilla. Nada de acá cambia balance ni jugabilidad.
 - La optimización de la niebla del mapa se desactiva sola si acumula errores y vuelve a la subida completa del juego.
-- Necesita [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) 2.3.0+ para cargar sus parches Java. No instala clases sueltas. La primera vez que arranques con el, ZombieBuddy muestra un dialogo con el JAR de este mod y su SHA-256, y no carga nada hasta que lo apruebes: eso es ZombieBuddy haciendo su trabajo, no un error. Tilda recordar para que no pregunte mas. Si usas ZombieBuddy con policy=deny-new, aprobalo ahi primero o el JAR se saltea en silencio.
+- Necesita [ZombieBuddy](https://steamcommunity.com/sharedfiles/filedetails/?id=3619862853) 2.3.0+ para cargar sus parches Java. No instala clases sueltas. La primera vez que arranques con él, ZombieBuddy muestra un diálogo con el JAR de este mod y su SHA-256, y no carga nada hasta que lo apruebes: eso es ZombieBuddy haciendo su trabajo, no un error. Tilda recordar para que no pregunte más. Si usas ZombieBuddy con policy=deny-new, aprobalo ahí primero. Si el JAR no se carga, un cartel lo avisa al empezar a jugar.
 
 ### Licencia
 
@@ -160,8 +174,8 @@ Si estos mods te arreglaron el coop, podés invitarme un café — [![ko-fi](htt
 - [LX Split-Screen Skills Boost](https://github.com/litoxperaloca/LX_SPLITSCREEN_SKILLS_IMPROVE) — Un piso de habilidades configurable por personaje local.
 - [LX Theodore Split-Screen Fix](https://github.com/litoxperaloca/LX_TheodoreSplit) — Theodore, el NPC familiar, reacciona a todos los jugadores locales y anda con mando.
 - [LX NPC Bases Split-Screen Fix](https://github.com/litoxperaloca/LX_NPCBasesSplit) — Los asentamientos de bandidos se abren en tu mitad de pantalla, andan con mando, y siguen apareciendo mientras viajas.
-- [LX HydeCo Underground Split-Screen Fix](https://github.com/litoxperaloca/LX_HydeCoSplit) — Cada jugador tiene su propio panel de respiracion bajo tierra, abierto y manejado con su propio mando.
-- [LX Heli Pack Split-Screen Fix](https://github.com/litoxperaloca/LX_HeliPackSplit) — Los dos jugadores pueden volar los helicopteros, cada uno con su mando y control analogico.
+- [LX HydeCo Underground Split-Screen Fix](https://github.com/litoxperaloca/LX_HydeCoSplit) — Cada jugador tiene su propio panel de respiración bajo tierra, abierto y manejado con su propio mando.
+- [LX Heli Pack Split-Screen Fix](https://github.com/litoxperaloca/LX_HeliPackSplit) — Los dos jugadores pueden volar los helicópteros, cada uno con su mando y control analogico.
 
 ---
 
@@ -188,6 +202,9 @@ B42 продолжает улучшать поддержку контролле�
 - **Поток ошибок в логе** — `IsoTree.isPlayerInsideARoom` выбрасывает исключение каждый кадр в некоторых домах, `LungeState` падает, когда зомби стоит ровно на своей цели, а строительство с геймпада запрашивает текстуру с именем `null`. Все три случая устранены в источнике.
 - **Потерянный опыт взлома замков** — Мод Lock Picking Skill запрашивает у игры множитель песочницы, которого для модовых навыков не существует, из-за чего происходит ошибка и опыт теряется. Теперь опыт начисляется в любом случае.
 - **Меню и диалоги заезжали на половину другого игрока** — Контекстные меню вообще не знали о разделённом экране. В ISContextMenu.lua нет ни одной ссылки на область игрока на все 1237 строк: он измеряет и обрезает всё относительно всего окна, поэтому длинное меню переливалось на половину другого игрока, а подменю складывалось влево только у ПРАВОГО КРАЯ окна, чего у первого игрока не бывает никогда. Теперь меню измеряются, складываются и обрезаются по половине того, кто их открыл, и сильнее всего это било по нашему же LX Split-Screen Quick Build, который создаёт самые длинные меню набора. У длинных диалогов с прокруткой была та же беда: B42.21 уже центрирует ISModalDialog и ISTextBox правильно, там ничего не трогается, но ISModalRichText каждый кадр пересчитывается относительно всего окна и прижимается к его верхнему краю, поэтому диалог второго игрока уезжал на экран первого, едва начав расти.
+- **Контур целей ближнего боя для игроков 2-4** — Игра выделяет зомби, по которым придётся удар, только для первого игрока. Теперь такой же контур видят и остальные, каждый на своей половине. Заменяет Coop Melee Outline.
+- **Другие моды видят первого игрока** — После обновления всех игра оставляла текущим последнего игрока, и моды для одного игрока работали не с тем. Теперь первый игрок возвращается на место.
+- **Инвентарь и Lifestyle** — Первое нажатие крестовины в инвентаре больше не теряется, а контекстное меню Lifestyle не ломается у второго игрока.
 
 ### Требования
 
@@ -213,6 +230,10 @@ B42 продолжает улучшать поддержку контролле�
    - macOS: `~/Library/Application Support/Zomboid/mods/`
    Должно получиться `...\Zomboid\mods\LX_CoopFixes\42\mod.info`.
 3. Запустите игру, откройте **Моды** в главном меню и включите **LX Coop Fixes**.
+
+### Настройки
+
+Настройки → МОДЫ → **LX Coop Fixes**. Отдельный переключатель для каждого исправления, все включены.
 
 ### Примечания
 

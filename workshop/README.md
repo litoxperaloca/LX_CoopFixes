@@ -5,7 +5,8 @@ Esto NO lo carga el juego como mod: es el material de la pagina del Workshop.
 - `workshop.txt` - titulo, descripcion (BBCode, EN/ES/RU), tags, visibilidad y el `id=`
   de la pagina ya publicada.
 - `preview.png` - portada. **Exactamente 256x256 y menos de 1000 KB**, o el juego la rechaza.
-- `sync-to-workshop.ps1` - hace el trabajo. El `.bat` solo lo lanza con doble clic.
+- `sync-to-workshop.bat` - copia el mod a la carpeta del subidor. El script es uno solo para todos los
+  mods LX y no está en este repo; a mano alcanza con copiar `42/`, `common/`, `workshop.txt` y `preview.png`.
 
 ## Como publicar
 

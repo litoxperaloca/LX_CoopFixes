@@ -11,13 +11,14 @@
 
 if ISInventoryPage == nil or ISInventoryPage.lxcfPadPatched then return end
 ISInventoryPage.lxcfPadPatched = true
+require "LXCF_Core"
 
 for _, name in ipairs({ "onJoypadDirUp", "onJoypadDirDown" }) do
     local original = ISInventoryPage[name]
     if original then
         ISInventoryPage[name] = function(self, joypadData)
             local pane = self.inventoryPane
-            if pane and pane.joyselection == nil then pane.joyselection = 0 end
+            if LXCF.on.inventoryPad and pane and pane.joyselection == nil then pane.joyselection = 0 end
             return original(self, joypadData)
         end
     end

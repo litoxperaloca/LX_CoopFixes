@@ -5,6 +5,7 @@ import zombie.ai.states.LungeState;
 import zombie.characters.IsoGameCharacter;
 import zombie.characters.IsoPlayer;
 import zombie.characters.IsoZombie;
+import zombie.core.physics.BallisticsController;
 import zombie.vehicles.BaseVehicle;
 import zombie.worldMap.WorldMapVisited;
 
@@ -20,43 +21,37 @@ public final class Patches {
         }
     }
 
-    /** El juego solo actualiza el reticulo (circulo verde / blanco) del jugador 1: ver OtherReticles. */
+    /** El juego solo busca blancos (reticula y contorno) para el jugador 1: ver OtherPlayers. */
     @Patch(className = "zombie.CombatManager", methodName = "update")
-    public static class CombatReticleAllPlayers {
+    public static class CombatAllPlayers {
         @Patch.OnExit
         public static void onExit(@Patch.This(readOnly = true) zombie.CombatManager self,
                                   @Patch.Argument(value = 0, readOnly = true) boolean doUpdate) {
-            OtherReticles.update(self);
+            OtherPlayers.update(self);
         }
     }
 
-    /** Balistica del jugador 2 calculada con su propia camara (ver CurrentPlayerScope). */
-    @Patch(className = "zombie.characters.IsoGameCharacter", methodName = "updateBallistics", strictMatch = true)
+    /** Balistica de cada jugador calculada con su propia camara (ver CurrentPlayer). */
+    @Patch(className = "zombie.core.physics.BallisticsController", methodName = "update", strictMatch = true)
     public static class BallisticsOwnCamera {
         @Patch.OnEnter
-        public static void onEnter(@Patch.This(readOnly = true) IsoGameCharacter self,
-                                   @Patch.Local("lxcfPrev") Object prev) {
-            prev = CurrentPlayerScope.push(self);
+        public static void onEnter(@Patch.This(readOnly = true) BallisticsController self,
+                                   @Patch.Local("lxcfPrev") IsoPlayer prev) {
+            prev = CurrentPlayer.push(self);
         }
 
         @Patch.OnExit(onThrowable = Throwable.class)
-        public static void onExit(@Patch.Local("lxcfPrev") Object prev) {
-            CurrentPlayerScope.pop(prev);
+        public static void onExit(@Patch.Local("lxcfPrev") IsoPlayer prev) {
+            CurrentPlayer.pop(prev);
         }
     }
 
-    /** Mirada de la cabeza al apuntar, con la camara del propio jugador. */
-    @Patch(className = "zombie.characters.IsoPlayer", methodName = "updateInternal2", strictMatch = true)
-    public static class PlayerUpdateOwnCamera {
-        @Patch.OnEnter
-        public static void onEnter(@Patch.This(readOnly = true) IsoPlayer self,
-                                   @Patch.Local("lxcfPrev") Object prev) {
-            prev = CurrentPlayerScope.push(self);
-        }
-
+    /** getPlayer() no se queda en el ultimo jugador actualizado (ver CurrentPlayer). */
+    @Patch(className = "zombie.characters.IsoPlayer", methodName = "update", strictMatch = true)
+    public static class FirstPlayerAgain {
         @Patch.OnExit(onThrowable = Throwable.class)
-        public static void onExit(@Patch.Local("lxcfPrev") Object prev) {
-            CurrentPlayerScope.pop(prev);
+        public static void onExit(@Patch.This(readOnly = true) IsoPlayer self) {
+            CurrentPlayer.backToFirst(self);
         }
     }
 
@@ -103,7 +98,7 @@ public final class Patches {
     public static class SharedTextureNull {
         @Patch.OnEnter(skipOn = true)
         public static boolean onEnter(@Patch.Argument(value = 0, readOnly = true) String name) {
-            return name == null;
+            return name == null && Fixes.nullTexture;
         }
     }
 

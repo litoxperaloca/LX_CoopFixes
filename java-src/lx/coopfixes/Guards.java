@@ -33,7 +33,7 @@ public final class Guards {
      */
     public static boolean vehicleChunk(BaseVehicle v) {
         try {
-            if (v == null || v.chunk != null) return false;
+            if (!Fixes.vehicle || v == null || v.chunk != null) return false;
             IsoGridSquare sq = v.getCurrentSquare();
             IsoChunk ch = sq == null ? null : sq.getChunk();
             if (ch == null) return true;
@@ -55,6 +55,7 @@ public final class Guards {
      * @return true = saltear (el metodo devuelve false).
      */
     public static boolean treeNoRoom(IsoPlayer player) {
+        if (!Fixes.tree) return false;
         try {
             if (player == null) return true;
             IsoGridSquare sq = player.getSquare();
@@ -71,7 +72,7 @@ public final class Guards {
      */
     public static void lungeVector(IsoZombie z) {
         try {
-            if (z == null) return;
+            if (!Fixes.lunge || z == null) return;
             Vector2 v = z.vectorToTarget;
             if (v == null) return;
             if (v.x * v.x + v.y * v.y > 1.0E-8F) return;

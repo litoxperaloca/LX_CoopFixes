@@ -10,8 +10,10 @@
     no hace nada. Las necesidades del segundo jugador siguen sin avanzar: eso es otro arreglo.
 ]]
 
+require "LXCF_Core"
+
 local function prepare(player)
-    if type(LSMoodleManager) ~= "table" or type(LSMoodleManager.init) ~= "function" then return end
+    if not LXCF.on.lifestyle or type(LSMoodleManager) ~= "table" or type(LSMoodleManager.init) ~= "function" then return end
     if player == nil or player:isDead() or player:getModData().LSMoodles ~= nil then return end
     local ok, err = pcall(LSMoodleManager.init, player)
     if ok then

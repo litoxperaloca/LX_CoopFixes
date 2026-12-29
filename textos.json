@@ -1,0 +1,162 @@
+{
+  "UI_LXCF_name": {
+    "EN": "LX Coop Fixes",
+    "ES": "LX Coop Fixes",
+    "RU": "LX Coop Fixes"
+  },
+  "UI_LXCF_desc": {
+    "EN": "One switch per fix. Turn one off only if it clashes with another mod.",
+    "ES": "Un interruptor por arreglo. Apagá uno solo si choca con otro mod.",
+    "RU": "Отдельный переключатель для каждого исправления. Выключайте, только если есть конфликт с другим модом."
+  },
+  "UI_LXCF_no_java": {
+    "EN": "LX Coop Fixes: ZombieBuddy did not load its Java part. Aiming for players 2 to 4, the vehicle crash and the map stutter are not fixed. Restart the game and allow LX_CoopFixes when ZombieBuddy asks.",
+    "ES": "LX Coop Fixes: ZombieBuddy no cargó su parte Java. El apuntado de los jugadores 2 a 4, el cierre al manejar y los tirones del mapa no están corregidos. Reiniciá el juego y aceptá LX_CoopFixes cuando ZombieBuddy pregunte.",
+    "RU": "LX Coop Fixes: ZombieBuddy не загрузил Java-часть. Прицеливание игроков 2-4, вылет при езде и подтормаживания карты не исправлены. Перезапустите игру и разрешите LX_CoopFixes, когда ZombieBuddy спросит."
+  },
+  "UI_LXCF_section_split": {
+    "EN": "Split-screen",
+    "ES": "Pantalla dividida",
+    "RU": "Разделённый экран"
+  },
+  "UI_LXCF_section_game": {
+    "EN": "Game errors",
+    "ES": "Errores del juego",
+    "RU": "Ошибки игры"
+  },
+  "UI_LXCF_section_mods": {
+    "EN": "Other mods",
+    "ES": "Otros mods",
+    "RU": "Другие моды"
+  },
+  "UI_LXCF_aim": {
+    "EN": "Aiming for players 2 to 4",
+    "ES": "Apuntado de los jugadores 2 a 4",
+    "RU": "Прицеливание игроков 2-4"
+  },
+  "UI_LXCF_aim_tip": {
+    "EN": "Green reticle, hit chance and target tracking, computed with their own camera.",
+    "ES": "Retícula verde, probabilidad de acierto y seguimiento del blanco, calculados con su propia cámara.",
+    "RU": "Зелёный прицел, шанс попадания и сопровождение цели, рассчитанные по собственной камере игрока."
+  },
+  "UI_LXCF_outline": {
+    "EN": "Melee target outline for players 2 to 4",
+    "ES": "Contorno de blancos cuerpo a cuerpo para los jugadores 2 a 4",
+    "RU": "Контур целей ближнего боя для игроков 2-4"
+  },
+  "UI_LXCF_outline_tip": {
+    "EN": "The same outline the game draws for player 1, if you have it on in Options. Replaces Coop Melee Outline.",
+    "ES": "El mismo contorno que el juego le marca al jugador 1, si lo tenés activado en Opciones. Reemplaza a Coop Melee Outline.",
+    "RU": "Такой же контур, какой игра рисует для первого игрока, если он включён в настройках. Заменяет Coop Melee Outline."
+  },
+  "UI_LXCF_firstPlayer": {
+    "EN": "Other mods keep seeing player 1",
+    "ES": "Los otros mods siguen viendo al jugador 1",
+    "RU": "Другие моды видят первого игрока"
+  },
+  "UI_LXCF_firstPlayer_tip": {
+    "EN": "After updating the others, the game leaves the last one as the current player. Mods made for one player then work on the wrong one.",
+    "ES": "Después de actualizar a los demás, el juego deja al último como jugador actual, y los mods hechos para un jugador trabajan sobre el equivocado.",
+    "RU": "После обновления остальных игра оставляет последнего текущим игроком, и моды для одного игрока работают не с тем."
+  },
+  "UI_LXCF_menus": {
+    "EN": "Context menus inside each half",
+    "ES": "Menús contextuales en la mitad de cada jugador",
+    "RU": "Контекстные меню в своей половине"
+  },
+  "UI_LXCF_menus_tip": {
+    "EN": "Long menus scroll and submenus fold inside that player's half.",
+    "ES": "Los menús largos se desplazan y los submenús se pliegan dentro de la mitad de ese jugador.",
+    "RU": "Длинные меню прокручиваются, а подменю раскрываются в пределах половины этого игрока."
+  },
+  "UI_LXCF_dialogs": {
+    "EN": "Long dialogs inside each half",
+    "ES": "Carteles largos en la mitad de cada jugador",
+    "RU": "Длинные окна в своей половине"
+  },
+  "UI_LXCF_dialogs_tip": {
+    "EN": "Text windows with scrolling no longer jump to the top of the screen.",
+    "ES": "Las ventanas de texto con desplazamiento ya no saltan arriba de toda la pantalla.",
+    "RU": "Текстовые окна с прокруткой больше не перескакивают в верх экрана."
+  },
+  "UI_LXCF_inventoryPad": {
+    "EN": "First D-pad press in the inventory",
+    "ES": "Primera pulsación de la cruceta en el inventario",
+    "RU": "Первое нажатие крестовины в инвентаре"
+  },
+  "UI_LXCF_inventoryPad_tip": {
+    "EN": "It gave an error and did nothing if the panel had not been drawn yet.",
+    "ES": "Daba un error y no hacía nada si el panel todavía no se había dibujado.",
+    "RU": "Вызывало ошибку и не работало, если панель ещё не была нарисована."
+  },
+  "UI_LXCF_mapFog": {
+    "EN": "No stutter with the map open",
+    "ES": "Sin tirones con el mapa abierto",
+    "RU": "Без подтормаживаний при открытой карте"
+  },
+  "UI_LXCF_mapFog_tip": {
+    "EN": "Exploring uploads only the rows of the map that changed, instead of the whole texture.",
+    "ES": "Al explorar se suben solo las filas del mapa que cambiaron, en vez de la textura entera.",
+    "RU": "При исследовании загружаются только изменившиеся строки карты, а не вся текстура."
+  },
+  "UI_LXCF_vehicle": {
+    "EN": "Crash while driving",
+    "ES": "Cierre del juego al manejar",
+    "RU": "Вылет при езде"
+  },
+  "UI_LXCF_vehicle_tip": {
+    "EN": "A vehicle whose area was unloaded closed the game.",
+    "ES": "Un vehículo cuya zona se descargaba cerraba el juego.",
+    "RU": "Машина, чья область была выгружена, закрывала игру."
+  },
+  "UI_LXCF_tree": {
+    "EN": "Trees next to some houses",
+    "ES": "Árboles junto a algunas casas",
+    "RU": "Деревья у некоторых домов"
+  },
+  "UI_LXCF_tree_tip": {
+    "EN": "An error per frame in houses without a room under you.",
+    "ES": "Un error por cuadro en casas sin habitación debajo tuyo.",
+    "RU": "Ошибка в каждом кадре в домах, где под вами нет комнаты."
+  },
+  "UI_LXCF_lunge": {
+    "EN": "Zombie lunging right on top of you",
+    "ES": "Zombi que se abalanza justo encima tuyo",
+    "RU": "Зомби, бросающийся прямо на вас"
+  },
+  "UI_LXCF_lunge_tip": {
+    "EN": "The game gave an error when it stood exactly where you are.",
+    "ES": "El juego daba un error cuando quedaba exactamente en tu lugar.",
+    "RU": "Игра выдавала ошибку, когда он оказывался точно на вашем месте."
+  },
+  "UI_LXCF_nullTexture": {
+    "EN": "Building with a gamepad",
+    "ES": "Construir con mando",
+    "RU": "Строительство с геймпада"
+  },
+  "UI_LXCF_nullTexture_tip": {
+    "EN": "The game asked for a texture without a name and filled the log.",
+    "ES": "El juego pedía una textura sin nombre y llenaba el registro de errores.",
+    "RU": "Игра запрашивала текстуру без имени и засоряла журнал."
+  },
+  "UI_LXCF_lifestyle": {
+    "EN": "Lifestyle: menu for the second player",
+    "ES": "Lifestyle: menú del segundo jugador",
+    "RU": "Lifestyle: меню второго игрока"
+  },
+  "UI_LXCF_lifestyle_tip": {
+    "EN": "Its context menu broke because Lifestyle prepared only player 1.",
+    "ES": "Su menú contextual se rompía porque Lifestyle preparaba solo al jugador 1.",
+    "RU": "Его контекстное меню ломалось, потому что Lifestyle готовил только первого игрока."
+  },
+  "UI_LXCF_lockpicking": {
+    "EN": "Lock Picking Skill: lost experience",
+    "ES": "Lock Picking Skill: experiencia perdida",
+    "RU": "Lock Picking Skill: потерянный опыт"
+  },
+  "UI_LXCF_lockpicking_tip": {
+    "EN": "Picking locks gave an error and no experience.",
+    "ES": "Forzar cerraduras daba un error y nada de experiencia.",
+    "RU": "Взлом замков вызывал ошибку и не давал опыта."
+  }
+}

@@ -1,33 +1,28 @@
--- LX_CoopFixes: reemplaza LockPicking_XP_Server.lua de "[B42] Lock Picking Skill"
--- (Cf_LockpickingSkill) por un cargador que lee el ORIGINAL instalado y corrige la XP perdida:
--- con doXPBoost=true el juego busca la opcion de sandbox "MultiplierConfig.LockPicking",
--- que no existe para skills de mods -> NullPointerException y la XP no se suma.
-require "LXCF_Patcher"
+-- LX_CoopFixes: lee el ORIGINAL de Lock Picking Skill instalado
+-- (media/lua/server/LockPicking_XP_Server.lua),
+-- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
+-- encaja, se omite y se avisa en pantalla y en console.txt.
+-- Generado por gen_coopfixes.py: no editar a mano.
+require "LXCF_Core"
 
 LXCF.LoadPatched("Cf_LockpickingSkill", "media/lua/server/LockPicking_XP_Server.lua", {
     {
         id = "xp_lockpicking_sin_crash",
         count = 1,
-        find = [==[
+        find = [=[
 xp:AddXP(
     Perks.LockPicking,
     amount,
     false,
     true,
     true
-)]==],
-        repl = [==[
+)]=],
+        repl = [=[
 do
-    local lxcfSo = getSandboxOptions and getSandboxOptions()
-    local lxcfHasOpt = lxcfSo and lxcfSo:getOptionByName("MultiplierConfig." .. tostring(Perks.LockPicking)) ~= nil
-    local lxcfOk = false
-    if lxcfHasOpt then
-        lxcfOk = pcall(function() xp:AddXP(Perks.LockPicking, amount, false, true, true) end)
-    end
-    if not lxcfOk then
-        -- sin la opcion de sandbox: XP sin multiplicadores de rasgos (antes se perdia toda)
-        xp:AddXP(Perks.LockPicking, amount, false, false, true)
-    end
-end]==],
+    -- sin esa opcion, experiencia sin multiplicadores de rasgos (antes se perdia toda)
+    local lxcfBoost = not LXCF.on.lockpicking
+        or getSandboxOptions():getOptionByName("MultiplierConfig." .. tostring(Perks.LockPicking)) ~= nil
+    xp:AddXP(Perks.LockPicking, amount, false, lxcfBoost, true)
+end]=],
     },
 })

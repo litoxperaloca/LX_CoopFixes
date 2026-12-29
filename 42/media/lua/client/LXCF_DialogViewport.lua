@@ -18,52 +18,43 @@
     division horizontal, un dialogo largo del jugador 2 se le va a la pantalla
     del otro apenas crece.
 
-    Aca se reimplementa update() tal cual, cambiando solo la altura disponible
-    y el tope vertical por los de la mitad del jugador. Sin jugador asignado,
-    o jugando solo, los valores son los de la ventana y no cambia nada.
+    En pantalla dividida se corre el mismo update() con la altura disponible y
+    el tope vertical de la mitad del jugador. Jugando solo corre el original.
 ]]
 
-if ISModalRichText == nil then return end
-if ISModalRichText.lxcfViewportPatched then return end
+if ISModalRichText == nil or ISModalRichText.lxcfViewportPatched then return end
 ISModalRichText.lxcfViewportPatched = true
+require "LXCF_Core"
 
--- el helper lo publica LXCF_ContextMenuViewport.lua, que carga antes (C < D)
-local viewport = (LXCF and LXCF.contextViewport) or function()
-    local core = getCore()
-    return 0, 0, core:getScreenWidth(), core:getScreenHeight()
-end
+-- En el juego es una variable local de ese archivo. Hasta la 1.4 se leia como global: valia nil, el arreglo
+-- fallaba en cada cuadro y quedaba siempre el comportamiento original.
+local FONT_HGT_SMALL = getTextManager():getFontHeight(UIFont.Small)
 
 local origUpdate = ISModalRichText.update
 
 function ISModalRichText:update()
-    local ok = pcall(function()
-        ISPanelJoypad.update(self)
-        local btnHgt = math.max(25, FONT_HGT_SMALL + 3 * 2)
-        local minHeight = self.chatText:getScrollHeight() + btnHgt + 10
+    if not LXCF.on.dialogs or getNumActivePlayers() < 2 then return origUpdate(self) end
+    ISPanelJoypad.update(self)
+    local btnHgt = math.max(25, FONT_HGT_SMALL + 3 * 2)
 
-        -- lo unico que cambia respecto del original: la mitad, no la ventana
-        local _, vTop, _, vHgt = viewport(self.player)
-        local maxHeight = vHgt - 40
-        local topY = vTop + 20
+    -- lo unico que cambia respecto del original: la mitad, no la ventana
+    local _, top, _, available = LXCF.viewport(self.player)
+    local maxHeight, topY = available - 40, top + 20
 
-        minHeight = math.min(minHeight, maxHeight)
-        if self:getHeight() < minHeight then
-            local dh = minHeight - self:getHeight()
-            self:setHeight(minHeight)
-            self:ignoreHeightChange()
-            self:setY(math.max(self:getY() - dh / 2, topY))
-            self:updateButtons()
-        elseif self:getHeight() > maxHeight then
-            self:setHeight(maxHeight)
-            self:ignoreHeightChange()
-            self:setY(topY)
-            self:updateButtons()
-        end
-        self.chatText:setHeight(self.height - btnHgt - 10)
-        self.chatText:updateScrollbars()
-        if self.alwaysOnTop then
-            self:bringToTop()
-        end
-    end)
-    if not ok and origUpdate then origUpdate(self) end
+    local minHeight = math.min(self.chatText:getScrollHeight() + btnHgt + 10, maxHeight)
+    if self:getHeight() < minHeight then
+        local dh = minHeight - self:getHeight()
+        self:setHeight(minHeight)
+        self:ignoreHeightChange()
+        self:setY(math.max(self:getY() - dh / 2, topY))
+        self:updateButtons()
+    elseif self:getHeight() > maxHeight then
+        self:setHeight(maxHeight)
+        self:ignoreHeightChange()
+        self:setY(topY)
+        self:updateButtons()
+    end
+    self.chatText:setHeight(self.height - btnHgt - 10)
+    self.chatText:updateScrollbars()
+    if self.alwaysOnTop then self:bringToTop() end
 end
