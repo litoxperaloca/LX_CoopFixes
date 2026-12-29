@@ -99,6 +99,16 @@
     "ES": "Al explorar se suben solo las filas del mapa que cambiaron, en vez de la textura entera.",
     "RU": "При исследовании загружаются только изменившиеся строки карты, а не вся текстура."
   },
+  "UI_LXCF_mannequins": {
+    "EN": "No stutter near mannequins",
+    "ES": "Sin tirones cerca de los maniquíes",
+    "RU": "Без подтормаживаний возле манекенов"
+  },
+  "UI_LXCF_mannequins_tip": {
+    "EN": "The game dressed them from scratch every time it redrew that patch of map. In split-screen it also never released the textures of mannequins and corpses.",
+    "ES": "El juego los vestía de cero cada vez que redibujaba ese pedazo de mapa. En pantalla dividida, además, no liberaba nunca las texturas de maniquíes y cadáveres.",
+    "RU": "Игра одевала их заново при каждой перерисовке участка карты. На разделённом экране она к тому же не освобождала текстуры манекенов и трупов."
+  },
   "UI_LXCF_vehicle": {
     "EN": "Crash while driving",
     "ES": "Cierre del juego al manejar",

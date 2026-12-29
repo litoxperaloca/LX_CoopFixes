@@ -6,6 +6,8 @@ import zombie.characters.IsoGameCharacter;
 import zombie.characters.IsoPlayer;
 import zombie.characters.IsoZombie;
 import zombie.core.physics.BallisticsController;
+import zombie.core.skinnedmodel.advancedanimation.AnimatedModel;
+import zombie.iso.objects.IsoMannequin;
 import zombie.vehicles.BaseVehicle;
 import zombie.worldMap.WorldMapVisited;
 
@@ -109,6 +111,56 @@ public final class Patches {
             if (owner instanceof IsoZombie) {
                 Guards.lungeVector((IsoZombie) owner);
             }
+        }
+    }
+
+    /** Los cuatro que siguen: maniquíes sin volver a vestirse en cada redibujo y texturas que sí se liberan. Ver Mannequins. */
+    @Patch(className = "zombie.iso.objects.IsoMannequin", methodName = "render")
+    public static class MannequinRender {
+        @Patch.OnEnter
+        public static void onEnter(@Patch.This(readOnly = true) IsoMannequin self) {
+            Mannequins.begin(self);
+        }
+
+        @Patch.OnExit(onThrowable = Throwable.class)
+        public static void onExit() {
+            Mannequins.end();
+        }
+    }
+
+    /** Hay dos render(): (int, IsoDeadBody) y (int, IsoMannequin). */
+    @Patch(className = "zombie.iso.fboRenderChunk.FBORenderCorpses", methodName = "render")
+    public static class CorpseJob {
+        @Patch.OnEnter
+        public static void onEnter(@Patch.This(readOnly = true) Object self,
+                                   @Patch.AllArguments(readOnly = true) Object[] args) {
+            Mannequins.beforeJob(self, args[1]);
+        }
+
+        @Patch.OnExit(onThrowable = Throwable.class)
+        public static void onExit() {
+            Mannequins.end();
+        }
+    }
+
+    @Patch(className = "zombie.iso.fboRenderChunk.FBORenderCorpses$RenderJob", methodName = "renderMain")
+    public static class CorpseJobOnce {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean onEnter(@Patch.This(readOnly = true) Object self) {
+            return Mannequins.inFlight(self);
+        }
+    }
+
+    @Patch(className = "zombie.core.skinnedmodel.advancedanimation.AnimatedModel", methodName = "setModelData")
+    public static class DressModel {
+        @Patch.OnEnter(skipOn = true)
+        public static boolean onEnter(@Patch.This(readOnly = true) AnimatedModel self) {
+            return Mannequins.sameLooks(self);
+        }
+
+        @Patch.OnExit
+        public static void onExit(@Patch.This(readOnly = true) AnimatedModel self) {
+            Mannequins.dressed(self);
         }
     }
 }

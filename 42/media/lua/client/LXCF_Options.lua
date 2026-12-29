@@ -21,7 +21,7 @@ opts:addDescription(getText("UI_LXCF_desc"))
 local ticks = {}
 for _, section in ipairs({
     { "split", "aim", "outline", "firstPlayer", "menus", "dialogs", "inventoryPad", "mapFog" },
-    { "game", "vehicle", "tree", "lunge", "nullTexture" },
+    { "game", "mannequins", "vehicle", "tree", "lunge", "nullTexture" },
     { "mods", "lifestyle", "lockpicking" },
 }) do
     opts:addTitle(getText("UI_LXCF_section_" .. section[1]))

@@ -12,7 +12,7 @@ LXCF = LXCF or {}
 LXCF.on = {
     -- Java
     vehicle = true, aim = true, firstPlayer = true, outline = true, mapFog = true,
-    tree = true, lunge = true, nullTexture = true,
+    mannequins = true, tree = true, lunge = true, nullTexture = true,
     -- Lua
     menus = true, dialogs = true, inventoryPad = true, lifestyle = true, lockpicking = true,
 }

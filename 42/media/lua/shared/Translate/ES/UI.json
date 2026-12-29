@@ -19,6 +19,8 @@
     "UI_LXCF_inventoryPad_tip": "Daba un error y no hacía nada si el panel todavía no se había dibujado.",
     "UI_LXCF_mapFog": "Sin tirones con el mapa abierto",
     "UI_LXCF_mapFog_tip": "Al explorar se suben solo las filas del mapa que cambiaron, en vez de la textura entera.",
+    "UI_LXCF_mannequins": "Sin tirones cerca de los maniquíes",
+    "UI_LXCF_mannequins_tip": "El juego los vestía de cero cada vez que redibujaba ese pedazo de mapa. En pantalla dividida, además, no liberaba nunca las texturas de maniquíes y cadáveres.",
     "UI_LXCF_vehicle": "Cierre del juego al manejar",
     "UI_LXCF_vehicle_tip": "Un vehículo cuya zona se descargaba cerraba el juego.",
     "UI_LXCF_tree": "Árboles junto a algunas casas",

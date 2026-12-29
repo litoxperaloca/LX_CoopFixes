@@ -19,6 +19,8 @@
     "UI_LXCF_inventoryPad_tip": "It gave an error and did nothing if the panel had not been drawn yet.",
     "UI_LXCF_mapFog": "No stutter with the map open",
     "UI_LXCF_mapFog_tip": "Exploring uploads only the rows of the map that changed, instead of the whole texture.",
+    "UI_LXCF_mannequins": "No stutter near mannequins",
+    "UI_LXCF_mannequins_tip": "The game dressed them from scratch every time it redrew that patch of map. In split-screen it also never released the textures of mannequins and corpses.",
     "UI_LXCF_vehicle": "Crash while driving",
     "UI_LXCF_vehicle_tip": "A vehicle whose area was unloaded closed the game.",
     "UI_LXCF_tree": "Trees next to some houses",
